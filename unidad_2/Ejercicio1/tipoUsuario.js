@@ -47,9 +47,6 @@ function clasificarEdad(edad){
 		}
 	}
 	
-	
-
-	
 } 
 
 //exportamos los elementos para que Vitest pueda utilizarlos
