@@ -1,20 +1,28 @@
-
+//IMPORTACIONES
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { MENSAJES, clasificarEdad } from './tipoUsuario.js';
 
-// Restaurar los espías después de cada prueba
+/*Restaurar los espías después de cada prueba
+Espia permite observar que la funcion se ejecuta y que argumentos usa
+Necesitamos hacer una restauracion porque se utilizan varios datos 
+y para que no se sobrepongan se debe "limpiar" */
+
 afterEach(() => {
   vi.restoreAllMocks();
 });
 
+//describe -> agrupa las pruebas
 describe('clasificarEdad', () => {
 
   // Edades menores de 18
   it.each([0, 1, 5, 17])('con %i muestra "Menor de edad"', (edad) => {
+    //creación del espía vi.spyOn(objeto a observar, que queremos observar)
     const mensaje = vi.spyOn(console, 'log').mockImplementation(() => {});
 
+    //ejecución de la función
     clasificarEdad(edad);
 
+    //comprobación del resultado
     expect(mensaje).toHaveBeenCalledWith(MENSAJES.MENOR);
   });
 
