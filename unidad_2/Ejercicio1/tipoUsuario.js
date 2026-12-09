@@ -1,5 +1,4 @@
 /*SOLUCION DE EJERCICIO TIPO USUARIO*/
-
 'use strict';
 
 //Mensajes que utilizan los tests, creacion de un objeto mensajes
